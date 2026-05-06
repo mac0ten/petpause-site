@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Your Account – PetPause</title>
+  <meta name="description" content="Request deletion of your PetPause account, generated AI media, and associated personal data.">
+  <meta name="theme-color" content="#E8741C">
+  <meta name="robots" content="index, follow">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/ic_launcher_art.png">
+  <link rel="apple-touch-icon" href="assets/ic_launcher_art.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Material Symbols Rounded -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .delete-header {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-card) 100%);
+    }
+
+    .delete-header__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF0F0;
+      color: #C0392B;
+      border: 1px solid #F5B7B1;
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .delete-header__badge .material-symbols-rounded {
+      font-size: 14px;
+      color: #C0392B;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 16;
+    }
+
+    .delete-header__title {
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .delete-header__sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* ── Layout ── */
+    .delete-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 56px;
+      align-items: start;
+      padding: 56px 0 96px;
+    }
+
+    /* ── Steps ── */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-row__num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(232,116,28,.3);
+    }
+
+    .step-row__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .step-row__desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── What gets deleted ── */
+    .data-section {
+      margin-bottom: 40px;
+    }
+
+    .data-section__title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .data-section__title .material-symbols-rounded {
+      font-size: 20px;
+    }
+
+    .data-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .data-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .data-list li .material-symbols-rounded {
+      font-size: 16px;
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 16;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .data-list--deleted li .material-symbols-rounded { color: #2E7D32; }
+    .data-list--retained li .material-symbols-rounded { color: #B45309; }
+
+    .retained-box {
+      background: #FFFBF0;
+      border: 1px solid #F0D080;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+
+    .retained-box__label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #92600A;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .retained-box__label .material-symbols-rounded {
+      font-size: 14px;
+      color: #92600A;
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 16;
+    }
+
+    /* ── CTA card ── */
+    .cta-card {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 32px rgba(60,30,10,.1);
+    }
+
+    .cta-card__icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #FFF0F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: #C0392B;
+    }
+
+    .cta-card__title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .cta-card__sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .btn-delete {
+      background: #C0392B;
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(192,57,43,.3);
+      width: 100%;
+      justify-content: center;
+    }
+    .btn-delete:hover {
+      background: #A93226;
+      box-shadow: 0 6px 20px rgba(192,57,43,.4);
+      text-decoration: none;
+    }
+
+    .cta-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .cta-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta-meta__row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .cta-meta__row .material-symbols-rounded {
+      font-size: 16px;
+      color: var(--text-light);
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 16;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 860px) {
+      .delete-layout {
+        grid-template-columns: 1fr;
+      }
+      .cta-card {
+        position: static;
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav class="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">
+      <img class="nav__logo-img" src="assets/ic_launcher_art.png" alt="PetPause icon">
+      <span class="nav__logo-name">Pet<span>Pause</span></span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#how-it-works">How it works</a></li>
+      <li><a href="privacy-policy.html">Privacy</a></li>
+      <li><a href="delete-account.html" style="color: var(--primary);">Delete Account</a></li>
+    </ul>
+
+    <a class="btn btn-primary nav__cta" href="index.html#download">
+      <span class="material-symbols-rounded ms-sm">get_app</span>
+      Download Free
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<div class="delete-header">
+  <div class="container">
+    <div class="delete-header__badge">
+      <span class="material-symbols-rounded">delete_forever</span>
+      Account Deletion
+    </div>
+    <h1 class="delete-header__title">Delete Your Account</h1>
+    <p class="delete-header__sub">
+      You can request permanent deletion of your PetPause account and all associated data at any time. Send us an email and we will process your request within 30 days.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════ CONTENT ══════════════ -->
+<div class="container">
+  <div class="delete-layout">
+
+    <!-- Left: info -->
+    <div>
+
+      <!-- How to request -->
+      <h2 style="font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 24px;">How to request deletion</h2>
+
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-row__num">1</div>
+          <div>
+            <div class="step-row__title">Send a deletion request email</div>
+            <div class="step-row__desc">
+              Email <a href="mailto:developersoap@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20PetPause&body=Hi%2C%0A%0AI%20would%20like%20to%20request%20deletion%20of%20my%20PetPause%20account%20and%20all%20associated%20data.%0A%0AGoogle%20account%20email%20used%20in%20the%20app%3A%20%5Byour%20email%20here%5D%0A%0AThank%20you."><strong>developersoap@gmail.com</strong></a> with the subject line <em>Account Deletion Request – PetPause</em>. Include the Google account email you used to sign in so we can locate your account.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-row__num">2</div>
+          <div>
+            <div class="step-row__title">We verify and process your request</div>
+            <div class="step-row__desc">
+              We will verify ownership of the account and begin deletion. This typically takes up to 30 days. We may follow up if we need to confirm your identity.
+            </div>
+          </div>
+        </div>
+
+        <div class="step-row">
+          <div class="step-row__num">3</div>
+          <div>
+            <div class="step-row__title">Confirmation sent to you</div>
+            <div class="step-row__desc">
+              Once deletion is complete, we will send a confirmation to the email address you contacted us from.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What gets deleted -->
+      <div class="data-section">
+        <div class="data-section__title">
+          <span class="material-symbols-rounded" style="color: #2E7D32;">check_circle</span>
+          What gets deleted
+        </div>
+        <ul class="data-list data-list--deleted">
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            Firebase account and authentication record
+          </li>
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            All AI-generated companion videos and uploaded animal photos
+          </li>
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            Generation job records and history
+          </li>
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            Credit wallet balance and credit transaction history
+          </li>
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            Profile information (display name, email, photo URL)
+          </li>
+          <li>
+            <span class="material-symbols-rounded">check</span>
+            Any other personal data linked to your Firebase user ID
+          </li>
+        </ul>
+      </div>
+
+      <!-- What may be retained -->
+      <div class="data-section">
+        <div class="retained-box">
+          <div class="retained-box__label">
+            <span class="material-symbols-rounded">info</span>
+            Some records may be retained
+          </div>
+          <ul class="data-list data-list--retained">
+            <li>
+              <span class="material-symbols-rounded">schedule</span>
+              Purchase verification records, order IDs, and billing data — retained as required for accounting, refunds, and legal compliance.
+            </li>
+            <li>
+              <span class="material-symbols-rounded">schedule</span>
+              Hashed rate-limit and fraud-prevention records — retained to protect the service from abuse.
+            </li>
+            <li>
+              <span class="material-symbols-rounded">schedule</span>
+              Records required by applicable law or active legal proceedings.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Local data note -->
+      <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px;">
+        <div style="font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+          <span class="material-symbols-rounded ms-sm" style="color: var(--primary);">phone_android</span>
+          Local app data
+        </div>
+        <p style="font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.6;">
+          Timer state, companions, strict guard settings, and downloaded videos are stored on your device only. To remove this data, clear app data or uninstall PetPause from your Android device — no email needed.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Right: CTA card -->
+    <div>
+      <div class="cta-card">
+        <div class="cta-card__icon">
+          <span class="material-symbols-rounded ms-lg">delete_forever</span>
+        </div>
+
+        <div class="cta-card__title">Request account deletion</div>
+        <p class="cta-card__sub">
+          Tap the button below to open a pre-filled email. Just add your sign-in email address and send.
+        </p>
+
+        <a
+          class="btn btn-delete btn-lg"
+          href="mailto:developersoap@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20PetPause&body=Hi%2C%0A%0AI%20would%20like%20to%20request%20deletion%20of%20my%20PetPause%20account%20and%20all%20associated%20data.%0A%0AGoogle%20account%20email%20used%20in%20the%20app%3A%20%5Byour%20email%20here%5D%0A%0AThank%20you."
+        >
+          <span class="material-symbols-rounded">mail</span>
+          Email deletion request
+        </a>
+
+        <hr class="cta-divider">
+
+        <div class="cta-meta">
+          <div class="cta-meta__row">
+            <span class="material-symbols-rounded">mail</span>
+            <span>Send to <strong>developersoap@gmail.com</strong></span>
+          </div>
+          <div class="cta-meta__row">
+            <span class="material-symbols-rounded">schedule</span>
+            <span>Processed within <strong>30 days</strong></span>
+          </div>
+          <div class="cta-meta__row">
+            <span class="material-symbols-rounded">lock</span>
+            <span>Account sign-in required to verify ownership</span>
+          </div>
+          <div class="cta-meta__row">
+            <span class="material-symbols-rounded">check_circle</span>
+            <span>Confirmation email sent on completion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+
+      <div class="footer__brand">
+        <img class="footer__logo-img" src="assets/ic_launcher_art.png" alt="PetPause">
+        <div class="footer__brand-name">PetPause</div>
+        <p class="footer__brand-desc">
+          A focus &amp; study timer app with a floating pet companion overlay for Android.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer__col-title">App</div>
+        <ul class="footer__links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How it works</a></li>
+          <li><a href="index.html#download">Download</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Legal</div>
+        <ul class="footer__links">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="delete-account.html">Delete Account</a></li>
+          <li><a href="mailto:developersoap@gmail.com">Contact / Support</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Bored JejeMonph. All rights reserved.</span>
+      <a href="privacy-policy.html" style="color: #5A4A3A;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

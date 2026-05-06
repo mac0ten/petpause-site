@@ -10,6 +10,7 @@ Marketing and privacy policy website for **PetPause: Study Timer Overlay**, an A
 |---|---|
 | `index.html` | Landing page — hero, features, how-it-works, screenshots, privacy summary, download CTA |
 | `privacy-policy.html` | Production privacy policy with sticky TOC sidebar |
+| `delete-account.html` | Account deletion request page (required for Google Play) |
 | `styles.css` | Shared stylesheet |
 | `assets/` | App icon, brand mark, and app screenshots |
 
@@ -21,8 +22,12 @@ Fonts loaded from Google Fonts: **Plus Jakarta Sans** + **Material Symbols Round
 ## Deploy
 
 Hosted via GitHub Pages from the `main` branch root.
-The `privacy-policy.html` URL is the link to use in Google Play Console.
+
+| Play Console field | URL |
+|---|---|
+| Privacy policy | `https://mac0ten.github.io/petpause-site/privacy-policy.html` |
+| Account deletion | `https://mac0ten.github.io/petpause-site/delete-account.html` |
 
 ## Contact
 
-Privacy questions and data deletion requests: rvrodelvasquez@gmail.com
+Privacy questions and data deletion requests: developersoap@gmail.com
