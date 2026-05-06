@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetPause – Focus Timer with Pet Companion Overlay for Android</title>
+  <meta name="description" content="PetPause is a focus and study timer app for Android with a floating pet companion overlay, AI pet generation from your own photos, and strict focus blocking modes.">
+  <meta name="theme-color" content="#E8741C">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PetPause – Focus Timer with Pet Companion Overlay">
+  <meta property="og:description" content="Stay focused with an adorable floating pet cheering you on. AI-generated from your own pet's photo. For Android.">
+  <meta property="og:image" content="assets/petpause-running-hero-fade-final.png">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/ic_launcher_art.png">
+  <link rel="apple-touch-icon" href="assets/ic_launcher_art.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Google Fonts: Material Symbols Rounded -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Index-only extras */
+    .hero { padding-bottom: 0; }
+
+    .hero__img-wrap {
+      align-items: flex-end;
+      padding-top: 16px;
+    }
+
+    .hero__img {
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -4px 48px rgba(60,30,10,.18), 0 24px 64px rgba(60,30,10,.22);
+    }
+
+    .badge-android {
+      background: #E8F4E8;
+      color: #2A6B2A;
+      border: 1px solid #B2DEB2;
+    }
+    .badge-android .material-symbols-rounded {
+      font-size: 15px;
+      color: #2A6B2A;
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 16;
+    }
+
+    .stats-bar {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+
+    .stats-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-item__num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-item__label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+    }
+
+    .perm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .perm-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .perm-item__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+    .perm-item__label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-family: 'Courier New', monospace;
+      margin-bottom: 3px;
+      letter-spacing: .02em;
+    }
+    .perm-item__desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .privacy-highlight {
+      background: var(--primary-pale);
+      border: 1.5px solid var(--primary-light);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 40px;
+    }
+    .privacy-highlight__icon {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .privacy-highlight__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .privacy-highlight__text {
+      font-size: 14px;
+      color: var(--primary-dark);
+      opacity: .8;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .privacy-section-grid { grid-template-columns: 1fr !important; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-bar__inner { gap: 32px; }
+      .stat-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav class="nav">
+  <div class="container nav__inner">
+    <a class="nav__logo" href="index.html">
+      <img class="nav__logo-img" src="assets/ic_launcher_art.png" alt="PetPause icon">
+      <span class="nav__logo-name">Pet<span>Pause</span></span>
+    </a>
+
+    <ul class="nav__links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="privacy-policy.html">Privacy</a></li>
+    </ul>
+
+    <a class="btn btn-primary nav__cta" href="#download">
+      <span class="material-symbols-rounded ms-sm">get_app</span>
+      Download Free
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+      <!-- Left: copy -->
+      <div class="hero__copy">
+        <div class="hero__badge badge-android">
+          <span class="material-symbols-rounded">android</span>
+          Available for Android
+        </div>
+
+        <h1 class="hero__title">
+          Stay focused.<br>
+          Your pet is <span>watching</span>.
+        </h1>
+
+        <p class="hero__sub">
+          PetPause floats an adorable pet companion over your screen while you study — and blocks distractions before they derail your focus session.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <span class="material-symbols-rounded">pets</span>
+            Get PetPause Free
+          </a>
+          <a class="btn btn-outline" href="#features">
+            See features
+            <span class="material-symbols-rounded ms-sm">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="hero__trust">
+          <span class="hero__trust-item">
+            <span class="material-symbols-rounded">check_circle</span>
+            Free to use
+          </span>
+          <span class="hero__trust-sep"></span>
+          <span class="hero__trust-item">
+            <span class="material-symbols-rounded">wifi_off</span>
+            Works offline
+          </span>
+          <span class="hero__trust-sep"></span>
+          <span class="hero__trust-item">
+            <span class="material-symbols-rounded">block</span>
+            No ads
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: screenshot -->
+      <div class="hero__img-wrap">
+        <div class="hero__img-glow"></div>
+        <img
+          class="hero__img"
+          src="assets/petpause-running-hero-fade-final.png"
+          alt="PetPause running with a floating cat companion overlay"
+          loading="eager"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ STATS BAR ══════════════ -->
+<div class="stats-bar">
+  <div class="container stats-bar__inner">
+    <div class="stat-item">
+      <div class="stat-item__num">4</div>
+      <div class="stat-item__label">Focus modes</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__num">AI</div>
+      <div class="stat-item__label">Pet generation</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__num">100%</div>
+      <div class="stat-item__label">Local timer (offline)</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-item__num">0</div>
+      <div class="stat-item__label">Ads ever</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FEATURES ══════════════ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything you need to stay in the zone</h2>
+      <p class="section-sub">A focus timer that rewards you with your own pet — and guards your attention so the session actually happens.</p>
+    </div>
+
+    <div class="features__grid">
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">pets</span>
+        </div>
+        <h3 class="feature-card__title">Floating Pet Companion</h3>
+        <p class="feature-card__desc">
+          Your pet floats in a mini bubble over any app — phone, YouTube, browser — watching your timer count down. Tap to expand, tap again to minimize.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">smart_toy</span>
+        </div>
+        <h3 class="feature-card__title">AI Pet Generator</h3>
+        <p class="feature-card__desc">
+          Snap a photo of your real pet and PetPause generates a personalized animated companion using AI. Choose from actions like dancing, sleeping, waving, or doing a moonwalk.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">security</span>
+        </div>
+        <h3 class="feature-card__title">Strict Focus Guard</h3>
+        <p class="feature-card__desc">
+          Four escalating modes: <strong>Off</strong>, <strong>Soft</strong> (warning overlay), <strong>Guard</strong> (block selected apps), and <strong>Deep</strong> (block almost everything). Your pet enforces it.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">insights</span>
+        </div>
+        <h3 class="feature-card__title">Focus Statistics</h3>
+        <p class="feature-card__desc">
+          Track your total focus time, session count, daily streaks, best focus hour, break balance, and productivity score — all stored on your device.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">videocam</span>
+        </div>
+        <h3 class="feature-card__title">Local Video Companions</h3>
+        <p class="feature-card__desc">
+          Import any video from your gallery as a companion. Built-in chroma key removes green-screen backgrounds. Adjust crop, zoom, position, and loop timing — no upload needed.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-card__icon">
+          <span class="material-symbols-rounded ms-lg">notifications_paused</span>
+        </div>
+        <h3 class="feature-card__title">Notification Blocker</h3>
+        <p class="feature-card__desc">
+          Grant Notification Listener access and PetPause suppresses notifications from blocked apps so pings from Instagram, YouTube, or games don't interrupt your session.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section class="section section--alt" id="how-it-works">
+  <div class="container">
+    <div class="center">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Up and focusing in three steps</h2>
+      <p class="section-sub">No account required for the core timer — just open the app and go.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step__num">1</div>
+        <div>
+          <h3 class="step__title">Pick your companion</h3>
+          <p class="step__desc">
+            Choose from the built-in animated cats, import a local video, or sign in and generate a custom pet from any animal photo using AI.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">2</div>
+        <div>
+          <h3 class="step__title">Set your timer &amp; focus</h3>
+          <p class="step__desc">
+            Set your focus and break durations, enable Strict Guard if you need it, and start your session. Your pet floats over your screen as you work.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step__num">3</div>
+        <div>
+          <h3 class="step__title">Track your progress</h3>
+          <p class="step__desc">
+            Check your stats dashboard after each session. Streaks, best hour, productivity score, and total focus time are all tracked locally on your device.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SCREENSHOTS ══════════════ -->
+<section class="section section--dark" id="screenshots">
+  <div class="container">
+    <div class="center">
+      <div class="section-label" style="color: var(--primary-light);">Screenshots</div>
+      <h2 class="section-title">See it in action</h2>
+      <p class="section-sub" style="margin: 0 auto;">Scroll through real screenshots of the app running on Android.</p>
+    </div>
+
+    <div class="screenshots__scroll">
+
+      <div class="screenshot-item">
+        <img src="assets/petpause-running-hero-fade-final.png" alt="PetPause timer running with pet companion overlay" loading="lazy">
+        <div class="screenshot-item__label">Timer + Companion Overlay</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/petpause-running-full-height-companion.png" alt="Full-height companion view" loading="lazy">
+        <div class="screenshot-item__label">Full Companion View</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/petpause-running-large-peek.png" alt="Peek bubble timer overlay" loading="lazy">
+        <div class="screenshot-item__label">Mini Bubble Timer</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/strict-main.png" alt="Strict Guard focus mode screen" loading="lazy">
+        <div class="screenshot-item__label">Strict Guard Mode</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/strict-screen.png" alt="Strict focus blocking in action" loading="lazy">
+        <div class="screenshot-item__label">App Blocking Active</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/stats-before-tap.png" alt="Focus statistics dashboard" loading="lazy">
+        <div class="screenshot-item__label">Stats Dashboard</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/petpause-carousel-animation.png" alt="PetPause companion animations" loading="lazy">
+        <div class="screenshot-item__label">Companion Animations</div>
+      </div>
+
+      <div class="screenshot-item">
+        <img src="assets/petpause-overlay-entrance-2s.png" alt="Overlay entrance animation" loading="lazy">
+        <div class="screenshot-item__label">Overlay Entrance</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PRIVACY PROMISE ══════════════ -->
+<section class="section" id="privacy">
+  <div class="container">
+    <div class="privacy-section-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+
+      <div>
+        <div class="section-label">Privacy first</div>
+        <h2 class="section-title">Your data stays on your device</h2>
+        <p style="font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+          The core focus timer, strict guard settings, session stats, companion preferences, and local videos never leave your device. We only use the cloud when you actively choose to — like signing in for AI generation.
+        </p>
+        <p style="font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px;">
+          We don't sell your data. We don't collect your installed app list. We don't record other apps' screens. We don't request location, contacts, or microphone access.
+        </p>
+        <a class="btn btn-outline" href="privacy-policy.html">
+          Read full privacy policy
+          <span class="material-symbols-rounded ms-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="perm-list">
+
+          <div class="perm-item">
+            <div class="perm-item__icon">
+              <span class="material-symbols-rounded">photo_camera</span>
+            </div>
+            <div>
+              <div class="perm-item__label">CAMERA</div>
+              <div class="perm-item__desc">Only used when you open the AI photo flow. Never accessed in the background.</div>
+            </div>
+          </div>
+
+          <div class="perm-item">
+            <div class="perm-item__icon">
+              <span class="material-symbols-rounded">layers</span>
+            </div>
+            <div>
+              <div class="perm-item__label">SYSTEM_ALERT_WINDOW</div>
+              <div class="perm-item__desc">Draws the floating pet companion and timer HUD over other apps. Does not read screen content.</div>
+            </div>
+          </div>
+
+          <div class="perm-item">
+            <div class="perm-item__icon">
+              <span class="material-symbols-rounded">phone_android</span>
+            </div>
+            <div>
+              <div class="perm-item__label">PACKAGE_USAGE_STATS</div>
+              <div class="perm-item__desc">Detects the foreground app for Strict Guard. Processed on-device only. Never uploaded.</div>
+            </div>
+          </div>
+
+          <div class="perm-item">
+            <div class="perm-item__icon">
+              <span class="material-symbols-rounded">notifications_off</span>
+            </div>
+            <div>
+              <div class="perm-item__label">NOTIFICATION_LISTENER</div>
+              <div class="perm-item__desc">Optional. Dismisses notifications from blocked apps. Notification content is not uploaded.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="privacy-highlight">
+          <div class="privacy-highlight__icon">
+            <span class="material-symbols-rounded ms-lg">lock</span>
+          </div>
+          <div>
+            <div class="privacy-highlight__title">We do not sell personal data</div>
+            <div class="privacy-highlight__text">PetPause does not sell, rent, or broker your personal or sensitive user data to any third party, ever.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DOWNLOAD CTA ══════════════ -->
+<section class="section" id="download">
+  <div class="container">
+    <div class="download__inner">
+      <div>
+        <h2 class="download__title">
+          Ready to focus with<br>your new study buddy?
+        </h2>
+        <p class="download__sub">
+          Download PetPause free on Google Play. Core timer works offline — no sign-in required to get started.
+        </p>
+      </div>
+
+      <div class="download__actions">
+        <a class="gplay-badge" href="#" title="Coming soon on Google Play">
+          <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0.5 0.756L12.42 12.001L0.5 23.244V0.756Z" fill="#EA4335"/>
+            <path d="M16.167 8.429L3.906 1.323L13.284 10.699L16.167 8.429Z" fill="#FBBC04"/>
+            <path d="M16.167 15.571L13.284 13.301L3.906 22.677L16.167 15.571Z" fill="#34A853"/>
+            <path d="M21.5 12.001C21.5 13.356 20.764 14.545 19.667 15.211L16.167 15.571L13.284 13.301L12.42 12.001L13.284 10.699L16.167 8.429L19.667 8.791C20.764 9.457 21.5 10.646 21.5 12.001Z" fill="#4285F4"/>
+          </svg>
+          <div>
+            <div style="font-size: 10px; font-weight: 400; opacity: .7; line-height: 1;">Get it on</div>
+            <div style="font-size: 15px; font-weight: 700; line-height: 1.2;">Google Play</div>
+          </div>
+        </a>
+        <div class="download__footnote">Free download · Android 6.0+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+
+      <div class="footer__brand">
+        <img class="footer__logo-img" src="assets/ic_launcher_art.png" alt="PetPause">
+        <div class="footer__brand-name">PetPause</div>
+        <p class="footer__brand-desc">
+          A focus &amp; study timer app with a floating pet companion overlay for Android. Stay focused. Your pet is watching.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer__col-title">App</div>
+        <ul class="footer__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Legal</div>
+        <ul class="footer__links">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="mailto:rvrodelvasquez@gmail.com">Contact / Support</a></li>
+          <li><a href="mailto:rvrodelvasquez@gmail.com">Data Deletion Request</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Bored JejeMonph. All rights reserved.</span>
+      <a href="privacy-policy.html" style="color: #5A4A3A;">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
